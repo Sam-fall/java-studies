@@ -1,0 +1,13 @@
+### 02. Orientação a Objetos
+- [ ] 39 a 43: Classes, Atributos, Coesão e Referência de Objetos
+- [ ] 44 a 53: Métodos (Parâmetros Primitivos vs. Referência, Retorno, `this`, Varargs)
+- [ ] 54 a 56: Encapsulamento (Modificador `private`, Getters e Setters)
+- [ ] 57 a 59: Sobrecarga de Métodos e Construtores
+- [ ] 60 a 63: Blocos de Inicialização (Comuns e Estáticos) e Modificador `static`
+- [ ] 64 a 70: Associação de Objetos (1:1, 1:N, N:1, Bidirecional) e Leitura via Console
+- [ ] 71 a 75: Herança, `super`, Modificador `protected` e Sequência de Inicialização
+- [ ] 76 a 79: Sobrescrita de `toString` e Modificador `final` (Variáveis, Métodos e Classes)
+- [ ] 80 a 83: Enumerações (Atributos, Construtores, Métodos Abstratos e Busca)
+- [ ] 84 a 86: Classes e Métodos Abstratos
+- [ ] 87 a 89: Interfaces (Implementando Múltiplas, Atributos e Métodos Estáticos)
+- [ ] 90 a 94: Polimorfismo, Cast, `instanceof` e Programação Orientada a Interface

@@ -2,10 +2,12 @@
 
 - [x] 00 a 09: Setup, Compilação Manual, IntelliJ, Pacotes e Comentários
 - [x] 10 a 14: Tipos Primitivos, Tamanho em Memória, Casting e Strings Básicas
-- [ ] 15 a 19: Operadores Aritméticos, Relacionais, Lógicos (AND/OR) e Atribuição
+- [x] 15 a 19: Operadores Aritméticos, Relacionais, Lógicos (AND/OR) e Atribuição
 - [ ] 20 a 26: Estruturas Condicionais (`if`, `else if`, Operador Ternário, `switch`)
 - [ ] 27 a 31: Estruturas de Repetição (`while`, `do-while`, `for`, `break`, `continue`)
 - [ ] 32 a 38: Arrays Unidimensionais, Multidimensionais, Inicialização e Foreach
+
+---
 
 ### aula 08
 
@@ -25,15 +27,14 @@ Múltiplas linhas: /**/
 
 - Javadoc:
 
+```` java
 /**
-
-\* Javadoc aceita marcação em HTML
-
-\*
-
-\*
-
-*/
+/* Javadoc aceita marcação em HTML
+/* ex: <br></>
+/*
+*/ 
+````
+---
 
 ### Aula 10 e 11
 
@@ -77,6 +78,8 @@ memória RAM quando há muitos valores armazenados.
 Dessa forma, a especificação do Java deixa o tamanho em aberto de propósito para que a JVM escolha a melhor abordagem
 para o hardware sem perder velocidade.
 
+---
+
 ### Aula 12 a 14
 
 - Tipos padrões literais:
@@ -108,3 +111,73 @@ A String não um tipo primitivo ela é um objeto imutável que representa uma se
 - É imutável: Uma vez criada na memória, o conteúdo interno de uma String nunca muda. Se for feito ``nome = nome.toUpperCase();`` o Java não altera a palavra original, ele cria um objeto String na memória com as letras maiúsculas e faz a variável apontar para o novo objeto
 
 - Encapsula o armazenamento: Ela esconde como os dados estão guardados (hoje em dia, um vetor byte privado) para garantir segurança e economia de memória, impedindo que o programador corrompa o texto acidentalmente.
+
+---
+
+### Aula 15 a 19
+
+- Operadores Aritméticos e Concatenação
+
+Realizam operações matemáticas básicas:
+
+| Operador | Descrição | Exemplo |
+| :---: | :--- | :--- |
+| `+` | Soma ou concatenação de texto | `10 + 20` |
+| `-` | Subtração | `20 - 10` |
+| `*` | Multiplicação | `10 * 2` |
+| `/` | Divisão | `10 / (double) 20` |
+| `%` | Módulo (resto da divisão) | `20 % 2` |
+
+- Pontos de atenção:
+  - Divisão entre inteiros: Dividir dois valores `int` (ex.: `10 / 20`) resulta em um `int` (`0`), mesmo que o resultado seja armazenado em uma variável `double` (`0.0`).
+  - Soma vs. Concatenação (`+`): O Java avalia expressões da esquerda para a direita. Enquanto encontra números, ele soma; ao encontrar uma `String`, passa a concatenar:
+  ```java
+  System.out.println(1 + 1 + "1" + 1); // Saída: "211"
+  ```
+- Operadores Relacionais (Comparação)
+
+Comparam dois valores e **retornam um resultado `boolean`** (`true` ou `false`):
+
+`>` (maior que) e `>=` (maior ou igual a)
+
+`<` (menor que) e `<=` (menor ou igual a)
+
+`==` (igual a — diferente de `=`, que é atribuição)
+
+`!=` (diferente de)
+
+- Operadores Lógicos
+
+Combinam expressões booleanas e retornam `true` ou `false`:
+
+| Operador | Nome | Comportamento |
+| :---: | :--- | :--- |
+| `&&` | **AND** (E) | Retorna `true` apenas se **todas** as condições forem verdadeiras. |
+| `\|\|` | **OR** (OU) | Retorna `true` se **pelo menos uma** condição for verdadeira. |
+| `!` | **NOT** (NÃO) | Inverte o valor lógico (`!true` vira `false`). |
+| `^` | **XOR** (OU exclusivo) | Retorna `true` apenas quando os operandos têm valores diferentes. |
+| `&` / `\|` | **AND / OR simples** | Avaliam todas as condições até o fim, sem curto-circuito. |
+
+> **Curto-circuito:** Os operadores `&&` e `||` interrompem a verificação assim que o resultado final já pode ser determinado (por exemplo, se a primeira condição de um `&&` for `false`, a segunda nem é avaliada).
+
+
+
+- Operadores de Atribuição
+
+Atribuem ou atualizam o valor de uma variável de forma abreviada:
+
+```java
+double bonus = 1800;
+bonus += 1000; // Equivale a: bonus = bonus + 1000
+bonus -= 1000; // Equivale a: bonus = bonus - 1000
+bonus *= 2;    // Equivale a: bonus = bonus * 2
+bonus /= 2;    // Equivale a: bonus = bonus / 2
+bonus %= 2;    // Equivale a: bonus = bonus % 2
+```
+
+- Operadores de Incremento e Decremento
+
+Adicionam (`++`) ou subtraem (`--`) `1` do valor da variável. A posição do operador altera a ordem de execução:
+
+* **Pós-fixado (`contador++` / `contador--`):** Primeiro usa o valor atual da variável na instrução (como no `System.out.println`) e **depois** altera o valor.
+* **Pré-fixado (`++contador` / `--contador`):** Primeiro altera o valor da variável e **depois** executa a instrução com o valor já atualizado.

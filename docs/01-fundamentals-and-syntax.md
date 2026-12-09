@@ -3,7 +3,7 @@
 - [x] 00 a 09: Setup, Compilação Manual, IntelliJ, Pacotes e Comentários
 - [x] 10 a 14: Tipos Primitivos, Tamanho em Memória, Casting e Strings Básicas
 - [x] 15 a 19: Operadores Aritméticos, Relacionais, Lógicos (AND/OR) e Atribuição
-- [ ] 20 a 26: Estruturas Condicionais (`if`, `else if`, Operador Ternário, `switch`)
+- [x] 20 a 26: Estruturas Condicionais (`if`, `else if`, Operador Ternário, `switch`)
 - [ ] 27 a 31: Estruturas de Repetição (`while`, `do-while`, `for`, `break`, `continue`)
 - [ ] 32 a 38: Arrays Unidimensionais, Multidimensionais, Inicialização e Foreach
 
@@ -181,3 +181,119 @@ Adicionam (`++`) ou subtraem (`--`) `1` do valor da variável. A posição do op
 
 * **Pós-fixado (`contador++` / `contador--`):** Primeiro usa o valor atual da variável na instrução (como no `System.out.println`) e **depois** altera o valor.
 * **Pré-fixado (`++contador` / `--contador`):** Primeiro altera o valor da variável e **depois** executa a instrução com o valor já atualizado.
+
+---
+
+### Aula 20 a 26
+
+- `if`, `else if` e `else`
+
+  - O valor dentro do `if` deve ser obrigatoriamente um resultado do tipo `boolean`.
+  - É possível executar uma única instrução no `if` sem fazer uso de `{ }` (ex.: `if (true) System.out.println("Dentro do if");`).
+  - Não pode ter um `else` sem um `if`.
+  - **Clean Code:** Extrair a condição para uma variável `boolean` (ex.: `boolean isMaiorIdade = idade >= 18;`) tem o mesmo desempenho, mas traz uma abordagem melhor, principalmente caso as regras de negócio cresçam ou sejam reutilizadas em outra parte do código.
+  - **Escopo local e inicialização:** Em escopos locais (dentro de métodos), não se pode usar uma variável sem que ela seja inicializada antes. Se tirarmos o último `else` de um encadeamento `if - else if`, ocorre erro de compilação pela possibilidade de não atribuir nenhum valor à variável. Uma solução é inicializá-la antes (ex.: `String categoria = "";`) e apenas sobrescrever o valor.
+
+```java
+int idade = 20;
+
+if (true) { // O valor dentro do if deve ser obrigatoriamente um resultado do tipo boolean
+    System.out.println("Dentro do if");
+}
+
+// Formato "clean code"
+boolean isMaiorIdade = idade >= 18;
+if (isMaiorIdade) {
+    System.out.println("Maior de idade");
+} else { // não pode ter um else sem um if
+    System.out.println("Menor de idade");
+}
+
+// Exemplo com else if e inicialização de variável local
+int idadeAtleta = 16;
+boolean isCategoriaInfantil = idadeAtleta < 15;
+boolean isCategoriaJuvenil = idadeAtleta >= 15 && idadeAtleta < 18;
+String categoria = ""; // inicializada para evitar erro de compilação caso não haja else
+
+if (isCategoriaInfantil) {
+    categoria = "Categoria Infantil";
+} else if (isCategoriaJuvenil) {
+    categoria = "Categoria Juvenil";
+} else {
+    categoria = "Categoria Adulta";
+}
+System.out.println(categoria);
+```
+
+- Operador Ternário
+
+  - Sintaxe: `(condicao) ? verdadeiro : falso`
+  - O tipo de retorno deve corresponder ao tipo da variável que vai receber o resultado (ex.: se `resultado` é uma `String`, deve receber uma `String` como resultado; o mesmo vale para os outros tipos).
+
+```java
+double salario = 3000;
+String mensagemDoar = "Eu vou doar 500 pro DevDojo";
+String mensagemNaoDoar = "Ainda não tenho condições, mas vou ter!";
+
+// (condicao) ? verdadeiro : falso
+String resultado = salario > 5000 ? mensagemDoar : mensagemNaoDoar;
+
+System.out.println(resultado);
+// ou direto no print:
+System.out.println(salario > 5000 ? mensagemDoar : mensagemNaoDoar);
+```
+
+- `switch-case`
+
+  - Valores que o `switch` aceita: `char`, `int`, `byte`, `short`, `enum` e `String`.
+  - **`break`:** Se não colocar o `break`, ele vai executar todos os `case`s (incluindo o `default`) que estiverem em sequência, mesmo depois de já ter achado o `case` certo. Com o `break`, após entrar no `case` e executar o conteúdo, ele sai do `switch-case`.
+  - **`default`:** Opção executada caso nenhum `case` corresponda ao valor de entrada do `switch`.
+  - **Agrupamento sem `break`:** É possível omitir o `break` em alguns `case`s de propósito para que múltiplos valores executem o mesmo bloco de código.
+
+```java
+byte dia = 5;
+
+switch (dia) {
+    case 1:
+        System.out.println("Domingo");
+        break;
+    case 2:
+        System.out.println("Segunda-feira");
+        break;
+    case 3:
+        System.out.println("Terça-feira");
+        break;
+    case 4:
+        System.out.println("Quarta-feira");
+        break;
+    case 5:
+        System.out.println("Quinta-feira");
+        break;
+    case 6:
+        System.out.println("Sexta-feira");
+        break;
+    case 7:
+        System.out.println("Sábado");
+        break;
+    default: // Opção caso nenhum case corresponda ao valor de entrada do switch
+        System.out.println("Opção inválida");
+}
+
+// Exemplo de switch-case sem break em alguns cases (agrupamento)
+byte diaSemana = 7;
+
+switch (diaSemana) {
+    case 1:
+    case 7:
+        System.out.println("fim de semana");
+        break;
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+    case 6:
+        System.out.println("dia útil");
+        break;
+    default:
+        System.out.println("Opção inválida");
+````

@@ -4,8 +4,8 @@
 - [x] 10 a 14: Tipos Primitivos, Tamanho em Memória, Casting e Strings Básicas
 - [x] 15 a 19: Operadores Aritméticos, Relacionais, Lógicos (AND/OR) e Atribuição
 - [x] 20 a 26: Estruturas Condicionais (`if`, `else if`, Operador Ternário, `switch`)
-- [ ] 27 a 31: Estruturas de Repetição (`while`, `do-while`, `for`, `break`, `continue`)
-- [ ] 32 a 38: Arrays Unidimensionais, Multidimensionais, Inicialização e Foreach
+- [x] 27 a 31: Estruturas de Repetição (`while`, `do-while`, `for`, `break`, `continue`)
+- [x] 32 a 38: Arrays Unidimensionais, Multidimensionais, Inicialização e Foreach
 
 ---
 
@@ -362,3 +362,92 @@ for (int i = 0; i <= valorMax; i++) {
 double valorTotal = 30000;
 
 for (int parcela = (int) valor
+````
+
+---
+
+### Aula 32 a 38
+
+- Arrays Unidimensionais (Declaração, Valores Padrão e `.length`)
+
+  - Arrays são objetos em memória (variável do tipo referência) com **tamanho fixo** e índices começando em `0` (acessar um índice inexistente lança exception erro: `ArrayIndexOutOfBoundsException`).
+  - **Valores padrão:** `0` (`byte`, `short`, `int`, `long`), `0.0` (`float`, `double`), `'\u0000'` (`char`), `false` (`boolean`) e `null` (`String` e tipos referência). Diferente das variáveis locais (que exigem inicialização manual), as posições de um array sempre recebem esses valores automaticamente  a mesma regra aplicada aos atributos de classe.
+  - A propriedade `.length` retorna o tamanho do array para evitar valores fixos nos laços.
+
+```java
+// tipo[] nome = new tipo[tamanho];
+String[] nomes = new String[3];
+nomes[0] = "Goku";
+nomes[1] = "Kurosaki";
+nomes[2] = "Luffy";
+
+for (int i = 0; i < nomes.length; i++) {
+    System.out.println(nomes[i]);
+}
+```
+
+- Formas de Inicialização
+
+  - Além de definir o tamanho previamente, é possível inicializar o array já passando os valores diretamente (o tamanho é calculado automaticamente).
+
+```java
+int[] numeros1 = new int[3];
+int[] numeros2 = {1, 2, 3, 4, 5};
+int[] numeros3 = new int[]{5, 4, 3, 2, 1};
+```
+
+- `foreach`
+
+  - Versão simplificada do `for` para percorrer todos os elementos do array usando uma variável local do mesmo tipo dos valores armazenados. Não oferece acesso aos índices.
+
+```java
+// for (tipo elemento : array) { ... }
+int[] numeros = {1, 2, 3, 4, 5};
+
+for (int num : numeros) {
+    System.out.println(num);
+}
+```
+
+- Arrays Multidimensionais
+
+  - São arrays de arrays: cada posição do array base guarda uma referência para outro array.
+  - Para percorrer, usa-se laços aninhados: no `for` tradicional usa-se `array[i].length`, e no `foreach` o primeiro laço recebe um array como referência (`int[] arrBase`).
+
+```java
+// tipo[][] nome = new tipo[tamanhoBase][tamanhoInterno];
+int[][] dias = new int[3][3];
+dias[0][0] = 31;
+dias[0][1] = 28;
+dias[0][2] = 31;
+
+// Com for tradicional
+for (int i = 0; i < dias.length; i++) {
+    for (int j = 0; j < dias[i].length; j++) {
+        System.out.println(dias[i][j]);
+    }
+}
+
+// Com foreach
+for (int[] arrBase : dias) {
+    for (int num : arrBase) {
+        System.out.println(num);
+    }
+}
+```
+
+- Inicialização de Arrays Multidimensionais
+
+  - Apenas o tamanho do array base (primeiro colchete) é obrigatório na criação; os arrays internos podem ter tamanhos diferentes entre si ou serem inicializados diretamente com chaves aninhadas.
+
+```java
+int[][] arrayInt = new int[3][];
+arrayInt[0] = new int[2];
+arrayInt[1] = new int[]{1, 2, 3};
+arrayInt[2] = new int[]{1, 2, 3, 4, 5, 6};
+
+// Inicialização direta
+int[][] arrayInt2 = {{0, 0}, {1, 2, 3}, {1, 2, 3, 4, 5, 6}};
+```
+
+---

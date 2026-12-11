@@ -297,3 +297,68 @@ switch (diaSemana) {
     default:
         System.out.println("Opção inválida");
 ````
+
+---
+
+### Aula 27 a 31
+
+- `while`
+
+  - Executa o bloco enquanto a condição booleana for verdadeira. Se a condição já iniciar falsa, o bloco não roda nenhuma vez; é obrigatório alterar o estado da variável dentro do laço para evitar um loop infinito.
+
+```java
+// while (condicao) { ... }
+int count = 0;
+
+while (count < 10) {
+    System.out.println(++count);
+}
+```
+
+- `do-while`
+
+  - Semelhante ao `while`, mas verifica a condição apenas no final garantindo que o bloco seja executado **pelo menos uma vez**, mesmo com a condição falsa.
+
+```java
+// do { ... } while (condicao);
+int count = 12;
+
+do {
+    System.out.println("Dentro do do-while");
+} while (count < 10);
+```
+
+- `for`
+
+  - Estrutura voltada para contagens e trabalho com índices. Divide-se em três partes separadas por `;`: inicialização da variável, condição booleana de parada e incremento/alteração do valor.
+
+```java
+// for (inicializacao; condicao; incremento) { ... }
+for (int i = 0; i < 10; i++) {
+    System.out.println("For " + i);
+}
+```
+
+- `break`
+
+  - Interrompe a execução e sai imediatamente do laço de repetição (ou `switch`), evitando processamento desnecessário. Só pode ser utilizado dentro de um loop ou `switch`.
+
+```java
+int valorMax = 50;
+
+for (int i = 0; i <= valorMax; i++) {
+    if (i > 25) {
+        break; // sai do laço for
+    }
+    System.out.println(i);
+}
+```
+
+- `continue`
+
+  - Faz o oposto do `break`: ignora tudo o que está abaixo dele na iteração atual e volta imediatamente para o início do laço, avançando para a próxima iteração.
+
+```java
+double valorTotal = 30000;
+
+for (int parcela = (int) valor

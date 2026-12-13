@@ -1,6 +1,6 @@
 ### 02. Orientação a Objetos
 - [x] 39 a 43: Classes, Atributos, Coesão e Referência de Objetos
-- [ ] 44 a 53: Métodos (Parâmetros Primitivos vs. Referência, Retorno, `this`, Varargs)
+- [x] 44 a 53: Métodos (Parâmetros Primitivos vs. Referência, Retorno, `this`, Varargs)
 - [ ] 54 a 56: Encapsulamento (Modificador `private`, Getters e Setters)
 - [ ] 57 a 59: Sobrecarga de Métodos e Construtores
 - [ ] 60 a 63: Blocos de Inicialização (Comuns e Estáticos) e Modificador `static`
@@ -81,3 +81,128 @@ carro1 = carro2;
 
 ---
 
+### Aula 44 a 53
+
+- Métodos (`void`) e Parâmetros
+
+  - Métodos definem os **comportamentos** de uma classe (seguem a convenção *camelCase*, como variáveis).
+  - `void` indica que o método **não retorna nada** para quem o chamou (pode ter *saída* no console, mas não *retorno*).
+  - **Parâmetros** são variáveis locais declaradas na assinatura do método; cada parâmetro precisa declarar explicitamente o seu tipo (`int num1, int num2`).
+
+```java
+// modificador tipoRetorno nomeMetodo(Tipo param1, Tipo param2) { ... }
+public class Calculadora {
+    public void somaDoisNumeros() {
+        System.out.println(10 + 10);
+    }
+
+    public void multiplicaDoisNumeros(int num1, int num2) {
+        System.out.println(num1 * num2);
+    }
+}
+```
+
+- Retorno (`return`)
+
+  - Quando o método não é `void`, ele devolve um valor compatível com o tipo declarado na assinatura, podendo ser guardado em uma variável ou impresso diretamente (não é possível passar um método `void` dentro de `System.out.println()`).
+  - Em métodos `void`, o `return;` sozinho pode ser usado para encerrar a execução do método imediatamente (como um `break`).
+
+```java
+public double divideDoisNumeros(double num1, double num2) {
+    if (num2 == 0) {
+        return 0; // encerra o método e retorna 0
+    }
+    return num1 / num2;
+}
+
+public void imprimeDivisao(double num1, double num2) {
+    if (num2 == 0) {
+        System.out.println("Não existe divisão por zero");
+        return; // interrompe a execução em método void
+    }
+    System.out.println(num1 / num2);
+}
+```
+
+- Passagem de Parâmetros: Primitivos vs. Referência
+
+  - **Tipo primitivo:** o Java envia uma **cópia** do valor; alterar o parâmetro dentro do método não modifica a variável original.
+  - **Tipo referência (objetos):** o Java envia uma cópia da **referência** (endereço de memória); alterar atributos do objeto dentro do método modifica o objeto original para todas as variáveis que apontam para ele.
+
+```java
+// Primitivo: num1 e num2 originais não são alterados
+public void alteraDoisNumeros(int num1, int num2) {
+    num1 = 99;
+    num2 = 33;
+}
+
+// Referência: altera o estado do objeto original em memória
+public void imprime(Estudante estudante) {
+    System.out.println(estudante.nome);
+    estudante.nome = "Gohan"; // afeta o objeto fora do método
+}
+```
+
+- Referência `this`
+
+  - Palavra reservada usada dentro da própria classe para referenciar os atributos e métodos do **objeto atual** que está executando a chamada, dispensando passar o objeto por parâmetro.
+
+```java
+public class Estudante {
+    public String nome;
+    public int idade;
+    public char sexo;
+
+    public void imprime() {
+        System.out.println(this.nome);
+        System.out.println(this.idade);
+        System.out.println(this.sexo);
+    }
+}
+```
+
+- `Varargs`
+
+  - Forma simplificada de receber um array como parâmetro (`Tipo... nome`), permitindo passar um array pronto ou vários valores separados por vírgula.
+  - **Regra:** se o método possuir outros parâmetros, o *varargs* deve ser obrigatoriamente o **último**.
+
+```java
+// modificador retorno nome(Tipo... variavel)
+public void somaVarArgs(int... numeros) {
+    int soma = 0;
+    for (int num : numeros) {
+        soma += num;
+    }
+    System.out.println(soma);
+}
+
+// Chamadas válidas:
+calculadora.somaVarArgs(1, 2, 3, 4, 5);
+calculadora.somaVarArgs(new int[]{1, 2, 3});
+```
+
+- Exercício (`Funcionario`) e Verificação de `null`
+
+  - Ao trabalhar com atributos do tipo referência (como arrays) dentro de métodos, é boa prática validar se o valor é `null` antes de iterar para evitar `NullPointerException`.
+
+```java
+public class Funcionario {
+    public String nome;
+    public int idade;
+    public double[] salarios;
+
+    public void imprimeMediaSalario() {
+        if (salarios == null) {
+            return;
+        }
+        double media = 0;
+        for (double salario : salarios) {
+            media += salario;
+        }
+        media /= salarios.length;
+        System.out.println("Média salarial: " + media);
+    }
+}
+```
+
+---

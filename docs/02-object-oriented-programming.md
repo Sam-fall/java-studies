@@ -1,7 +1,7 @@
 ### 02. Orientação a Objetos
 - [x] 39 a 43: Classes, Atributos, Coesão e Referência de Objetos
 - [x] 44 a 53: Métodos (Parâmetros Primitivos vs. Referência, Retorno, `this`, Varargs)
-- [ ] 54 a 56: Encapsulamento (Modificador `private`, Getters e Setters)
+- [x] 54 a 56: Encapsulamento (Modificador `private`, Getters e Setters)
 - [ ] 57 a 59: Sobrecarga de Métodos e Construtores
 - [ ] 60 a 63: Blocos de Inicialização (Comuns e Estáticos) e Modificador `static`
 - [ ] 64 a 70: Associação de Objetos (1:1, 1:N, N:1, Bidirecional) e Leitura via Console
@@ -201,6 +201,87 @@ public class Funcionario {
         }
         media /= salarios.length;
         System.out.println("Média salarial: " + media);
+    }
+}
+```
+
+---
+
+### Aula 54 a 56
+
+- Acoplamento e Modificador `private`
+
+  - **Acoplamento:** mede o quanto uma classe conhece e depende de outra (quanto menor, melhor). Deixar atributos `public` aumenta o acoplamento e impede proteger regras de negócio (como bloquear uma idade negativa).
+  - **`private`:** restringe o acesso aos atributos ou métodos apenas para dentro da própria classe/objeto. Fora do objeto, a variável de referência consegue acessar apenas o que for `public`.
+
+```java
+public class Pessoa {
+    private String nome;
+    private int idade;
+
+    public void imprime() {
+        // Dentro da própria classe é possível acessar atributos privados ou usar os getters
+        System.out.println(this.nome);
+        System.out.println(this.idade);
+    }
+}
+```
+
+- Getters e Setters (`get` e `set`)
+
+  - Convenção padrão do Java para expor acesso controlado a atributos privados (amplamente utilizada por frameworks).
+  - **`set` (Setter):** método `public void` usado para atribuir valores e aplicar validações. Quando o parâmetro tem o mesmo nome do atributo, o uso de `this` é obrigatório para diferenciar o atributo do objeto da variável local.
+  - **`get` (Getter):** método `public` com o mesmo tipo de retorno do atributo, sem parâmetros, usado para ler o valor em memória.
+  - **Atalho no IntelliJ:** `Alt + Insert` gera automaticamente Getters e Setters.
+
+```java
+// Setter (atribuição com validação)
+public void setIdade(int idade) {
+    if (idade < 0) {
+        System.out.println("Idade inválida");
+        return;
+    }
+    this.idade = idade;
+}
+
+public void setNome(String nome) {
+    this.nome = nome;
+}
+
+// Getter (leitura)
+public String getNome() {
+    return this.nome;
+}
+
+public int getIdade() {
+    return this.idade;
+}
+```
+
+- Controle de Escrita (Atributos Somente Leitura)
+
+  - Nem todo atributo privado precisa ter `get` e `set`. Para proteger valores calculados internamente pela própria classe (como `media` em `Funcionario`), mantém-se apenas o `get` e **remove-se o `set`**, bloqueando alterações externas.
+
+```java
+public class Funcionario {
+    private String nome;
+    private int idade;
+    private double[] salarios;
+    private double media; // apenas leitura: sem setMedia()
+
+    public void imprimeMediaSalario() {
+        if (salarios == null) {
+            return;
+        }
+        for (double salario : salarios) {
+            media += salario;
+        }
+        media /= salarios.length;
+        System.out.println("Média salarial: " + media);
+    }
+
+    public double getMedia() {
+        return media;
     }
 }
 ```

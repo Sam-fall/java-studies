@@ -287,3 +287,90 @@ public class Funcionario {
 ```
 
 ---
+
+### Aula 57 a 59
+
+- Sobrecarga de Métodos
+
+  - Consiste em criar métodos com o **exato mesmo nome**, alterando apenas a **quantidade ou o tipo dos parâmetros** (modificador de acesso e tipo de retorno não importam para a sobrecarga).
+  - Permite evoluir uma classe adicionando novos parâmetros sem quebrar chamadas antigas já existentes no código.
+  - Para evitar código duplicado, o método sobrecarregado pode delegar a inicialização chamando a versão anterior (`this.init(...)`).
+
+```java
+public class Anime {
+    private String nome;
+    private String tipo;
+    private int episodios;
+    private String genero;
+
+    public void init(String nome, String tipo, int episodios) {
+        this.nome = nome;
+        this.tipo = tipo;
+        this.episodios = episodios;
+    }
+
+    // Sobrecarga: mesmo nome, quantidade de parâmetros diferente
+    public void init(String nome, String tipo, int episodios, String genero) {
+        this.init(nome, tipo, episodios); // evita repetição de código
+        this.genero = genero;
+    }
+}
+```
+
+- Construtores
+
+  - Responsáveis por dar origem ao objeto no momento do `new`, sendo executados **antes de qualquer método** e permitindo exigir dados obrigatórios na criação.
+  - **Sintaxe:** modificador de acesso + **exato nome da classe**, **sem nenhum tipo de retorno** (colocar `void` ou qualquer tipo transforma o construtor em um método comum).
+  - **Construtor padrão:** se nenhum construtor for declarado, o compilador gera automaticamente um construtor sem argumentos no arquivo `.class`. Ao definir qualquer construtor manualmente, o padrão deixa de ser criado.
+
+```java
+// modificador NomeDaClasse(parametros) { ... }
+public class Anime {
+    private String nome;
+    private String tipo;
+    private int episodios;
+    private String genero;
+
+    public Anime(String nome, String tipo, int episodios, String genero) {
+        this.nome = nome;
+        this.tipo = tipo;
+        this.episodios = episodios;
+        this.genero = genero;
+    }
+}
+```
+
+- Sobrecarga de Construtores e `this(...)`
+
+  - Assim como métodos, uma classe pode ter múltiplos construtores com diferentes assinaturas de parâmetros (ex.: permitir criar o objeto vazio ou com dados adicionais sem quebrar o código existente).
+  - Para chamar um construtor dentro de outro, utiliza-se a sintaxe especial `this(...)`.
+  - **Regras do `this(...)`:** só pode ser chamado dentro de um construtor e deve ser obrigatoriamente a **primeira linha executável** dele.
+
+```java
+public class Anime {
+    private String nome;
+    private String tipo;
+    private int episodios;
+    private String genero;
+    private String estudio;
+
+    public Anime() {
+        System.out.println("Dentro do construtor sem argumentos");
+    }
+
+    public Anime(String nome, String tipo, int episodios, String genero) {
+        this(); // chama o construtor sem argumentos (precisa ser a 1ª linha)
+        this.nome = nome;
+        this.tipo = tipo;
+        this.episodios = episodios;
+        this.genero = genero;
+    }
+
+    public Anime(String nome, String tipo, int episodios, String genero, String estudio) {
+        this(nome, tipo, episodios, genero); // chama o construtor de 4 parâmetros
+        this.estudio = estudio;
+    }
+}
+```
+
+---

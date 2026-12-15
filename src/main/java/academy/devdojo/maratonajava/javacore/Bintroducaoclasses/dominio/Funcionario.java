@@ -7,7 +7,7 @@ public class Funcionario {
     private double media;
 
     public void imprimir() {
-        System.out.println("Nome: " + this.nome + "\nIdade: " + this.idade + "\nSalários: ");
+        System.out.print("Nome: " + this.nome + "\nIdade: " + this.idade + "\nSalários: ");
         for (double salario : salarios) {
             System.out.print(salario + " ");
         }
@@ -17,10 +17,10 @@ public class Funcionario {
     public void imprimeMediaSalario() {
         this.media = 0;
         for (double salario : salarios) {
-            soma += salario;
+            media += salario;
         }
 
-        System.out.println("Média salarial: "+soma / salarios.length);
+        System.out.println("Média salarial: "+media / salarios.length);
     }
 
     public String getNome() {

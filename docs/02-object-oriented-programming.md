@@ -2,8 +2,8 @@
 - [x] 39 a 43: Classes, Atributos, Coesão e Referência de Objetos
 - [x] 44 a 53: Métodos (Parâmetros Primitivos vs. Referência, Retorno, `this`, Varargs)
 - [x] 54 a 56: Encapsulamento (Modificador `private`, Getters e Setters)
-- [ ] 57 a 59: Sobrecarga de Métodos e Construtores
-- [ ] 60 a 63: Blocos de Inicialização (Comuns e Estáticos) e Modificador `static`
+- [x] 57 a 59: Sobrecarga de Métodos e Construtores
+- [x] 60 a 63: Blocos de Inicialização (Comuns e Estáticos) e Modificador `static`
 - [ ] 64 a 70: Associação de Objetos (1:1, 1:N, N:1, Bidirecional) e Leitura via Console
 - [ ] 71 a 75: Herança, `super`, Modificador `protected` e Sequência de Inicialização
 - [ ] 76 a 79: Sobrescrita de `toString` e Modificador `final` (Variáveis, Métodos e Classes)
@@ -369,6 +369,112 @@ public class Anime {
     public Anime(String nome, String tipo, int episodios, String genero, String estudio) {
         this(nome, tipo, episodios, genero); // chama o construtor de 4 parâmetros
         this.estudio = estudio;
+    }
+}
+```
+
+---
+
+### Aula 60 a 63
+
+- Bloco de Inicialização de Instância (`{ ... }`)
+
+  - Bloco executado **todas as vezes** que uma instância (objeto) é criada, sempre **antes do construtor**.
+  - Pode ser declarado em qualquer lugar da classe (por convenção, antes dos construtores) e evita duplicar código de inicialização quando há múltiplos construtores.
+
+```java
+public class Anime {
+    private String nome;
+    private int[] episodios;
+
+    // Bloco de inicialização de instância
+    {
+        episodios = new int[100];
+        for (int i = 0; i < episodios.length; i++) {
+            episodios[i] = i + 1;
+        }
+    }
+
+    public Anime(String nome) {
+        this.nome = nome;
+    }
+
+    public Anime() {
+        for (int episodio : this.episodios) {
+            System.out.print(episodio + " ");
+        }
+    }
+}
+```
+
+- Modificador `static` (Atributos)
+
+  - Faz o atributo pertencer à **classe** e não a um objeto específico; todas as instâncias compartilham o mesmo valor (alterá-lo afeta todos os objetos).
+  - Deve ser acessado pelo **nome da classe** (`Carro.velocidadeLimite`), funcionando mesmo sem nenhum objeto instanciado em memória.
+
+```java
+public class Carro {
+    private String nome;
+    private double velocidadeMaxima;
+    public static double velocidadeLimite = 250; // pertence à classe Carro
+}
+
+// Acesso pelo nome da classe (afeta todas as instâncias)
+Carro.velocidadeLimite = 180;
+```
+
+- Métodos `static`
+
+  - Convenção: modificador de acesso antes do `static` (`public static`).
+  - **Restrição:** métodos estáticos **não possuem `this`** e **não podem acessar atributos ou métodos de instância** (não estáticos), pois podem ser chamados sem existir um objeto em memória. O contrário é permitido (métodos de instância acessam membros estáticos).
+  - **Boa prática:** usar `static` quando o método não acessa nenhum atributo da instância (ex.: métodos utilitários).
+
+```java
+public class Carro {
+    private static double velocidadeLimite = 250;
+
+    public static void setVelocidadeLimite(double velocidadeLimite) {
+        // Usa o nome da classe em vez de "this" para referenciar o atributo estático
+        Carro.velocidadeLimite = velocidadeLimite;
+    }
+
+    public static double getVelocidadeLimite() {
+        return Carro.velocidadeLimite;
+    }
+}
+
+// Chamada sem precisar instanciar Carro
+Carro.setVelocidadeLimite(180);
+```
+
+- Bloco de Inicialização Estático (`static { ... }`) e Ordem de Execução
+
+  - Executado **apenas uma vez**, quando a JVM carrega a classe (antes mesmo de alocar memória para qualquer objeto). Havendo mais de um bloco, executam na ordem em que aparecem no código.
+  - Assim como métodos estáticos, não pode acessar atributos de instância.
+  - **Ordem completa de inicialização:**
+    0. Bloco de inicialização `static` é executado quando a JVM carrega a classe (1x).
+    1. Alocado espaço em memória para o objeto.
+    2. Cada atributo de classe é criado e inicializado com valores padrão ou o que for passado.
+    3. Bloco de inicialização de instância é executado (a cada novo objeto).
+    4. Construtor é executado.
+
+```java
+public class Anime {
+    private String nome;
+    private static int[] episodios;
+
+    // Executado apenas 1 vez ao carregar a classe
+    static {
+        System.out.println("Dentro do bloco de inicialização estático");
+        episodios = new int[100];
+        for (int i = 0; i < episodios.length; i++) {
+            episodios[i] = i + 1;
+        }
+    }
+
+    // Executado toda vez que um objeto Anime for criado
+    {
+        System.out.println("Dentro do bloco de inicialização não estático");
     }
 }
 ```

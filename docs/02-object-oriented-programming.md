@@ -565,3 +565,96 @@ time.setJogadores(jogadores);
 - Leitura de Dados via Console (`Scanner`)
 
   - A classe `java.util.Scanner` permite capturar entradas do teclado passando `System.in
+
+### Aula 71 a 75
+
+- Herança (`extends`)
+
+  - Permite que uma classe (**subclasse**, mais especializada) herde todos os atributos e métodos de outra (**superclasse**, mais genérica) mantendo uma relação **"é um"** (ex.: `Funcionario` é uma `Pessoa`).
+  - Em Java **não existe herança múltipla** de classes (uma classe só pode estender uma única superclasse).
+  - **Cuidado:** herança cria **forte acoplamento** (alterações na superclasse afetam todas as subclasses); use apenas quando precisar estender funcionalidades ou aplicar polimorfismo.
+
+```java
+// Superclasse (mais genérica)
+public class Pessoa {
+    protected String nome;
+    protected String cpf;
+    protected Endereco endereco;
+
+    public Pessoa(String nome) {
+        this.nome = nome;
+    }
+
+    public void imprime() {
+        System.out.println(this.nome);
+        System.out.println(this.cpf);
+        System.out.println(this.endereco.getRua() + " " + this.endereco.getCep());
+    }
+}
+
+// Subclasse (mais especializada)
+public class Funcionario extends Pessoa {
+    private double salario;
+
+    public Funcionario(String nome) {
+        super(nome); // obrigatoriamente na 1ª linha se a superclasse não tiver construtor padrão
+    }
+}
+```
+
+- Sobrescrita e Palavra `super` (Métodos e Construtores)
+
+  - **Sobrescrita:** reescrever um método na subclasse com a **mesma assinatura** da superclasse para especializar seu comportamento.
+  - **`super.metodo()`:** referencia a superclasse para reaproveitar o comportamento original antes ou depois de adicionar a lógica da subclasse.
+  - **`super(...)` em construtores:** se a superclasse declara construtores com parâmetros (sem construtor padrão), todas as subclasses são obrigadas a chamar `super(...)` como **primeira linha** de seus construtores (não pode ser usado junto com `this(...)` no mesmo construtor).
+
+```java
+public class Funcionario extends Pessoa {
+    private double salario;
+
+    public Funcionario(String nome) {
+        super(nome); // chama o construtor da superclasse Pessoa
+    }
+
+    @Override
+    public void imprime() {
+        super.imprime(); // executa o imprime() de Pessoa
+        System.out.println(this.salario);
+    }
+}
+```
+
+- Modificador `protected`
+
+  - Concede acesso direto aos atributos ou métodos para **todas as subclasses** (em qualquer pacote) **e** para **todas as classes que estiverem no mesmo pacote**.
+
+```java
+// Dentro de Funcionario (subclasse de Pessoa, mesmo em outro pacote)
+public void relatorioPagamento() {
+    // Acesso direto a this.nome porque o atributo é protected em Pessoa
+    System.out.println("Eu " + this.nome + " recebi o salário de " + this.salario);
+}
+```
+
+- Sequência de Inicialização na Herança
+
+  - Ao instanciar uma subclasse, a JVM carrega primeiro os blocos estáticos (pai → filho) e depois aloca e inicializa toda a estrutura da superclasse antes de inicializar a subclasse:
+    0. Bloco de inicialização `static` da **superclasse** (ao carregar a classe pai).
+    1. Bloco de inicialização `static` da **subclasse** (ao carregar a classe filha).
+    2. Alocado espaço em memória para o objeto da **superclasse**.
+    3. Atributos da **superclasse** criados e inicializados com valores padrão ou definidos.
+    4. Blocos de inicialização de instância da **superclasse** executados na ordem em que aparecem.
+    5. Construtor da **superclasse** executado.
+    6. Alocado espaço em memória para o objeto da **subclasse**.
+    7. Atributos da **subclasse** criados e inicializados com valores padrão ou definidos.
+    8. Blocos de inicialização de instância da **subclasse** executados na ordem em que aparecem.
+    9. Construtor da **subclasse** executado.
+
+```java
+// Saída ao executar: new Funcionario("Jiraya");
+// 1º: Blocos static de Pessoa -> Blocos static de Funcionario
+// 2º: Blocos de instância de Pessoa -> Construtor de Pessoa
+// 3º: Blocos de instância de Funcionario -> Construtor de Funcionario
+```
+
+---

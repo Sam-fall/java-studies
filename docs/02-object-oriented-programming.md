@@ -4,7 +4,7 @@
 - [x] 54 a 56: Encapsulamento (Modificador `private`, Getters e Setters)
 - [x] 57 a 59: Sobrecarga de Métodos e Construtores
 - [x] 60 a 63: Blocos de Inicialização (Comuns e Estáticos) e Modificador `static`
-- [ ] 64 a 70: Associação de Objetos (1:1, 1:N, N:1, Bidirecional) e Leitura via Console
+- [x] 64 a 70: Associação de Objetos (1:1, 1:N, N:1, Bidirecional) e Leitura via Console
 - [ ] 71 a 75: Herança, `super`, Modificador `protected` e Sequência de Inicialização
 - [ ] 76 a 79: Sobrescrita de `toString` e Modificador `final` (Variáveis, Métodos e Classes)
 - [ ] 80 a 83: Enumerações (Atributos, Construtores, Métodos Abstratos e Busca)
@@ -41,7 +41,7 @@ estudante.sexo = 'M';
 - Coesão
 
   - Mede o quão específico é o propósito de uma classe — **alta coesão** significa que cada classe tem uma única responsabilidade bem definida.
-  - Na prática, não se deve misturar domínios diferentes na mesma classe (ex.: atributos de `Professor` dentro de `Estudante`) nem colocar o método `main` dentro de classes de domínio (separa-se em pacotes `dominio` e `test`).
+  - Na prática, não se deve misturar domínios diferentes na mesma classe (ex.: atributos de `Professor` dentro de `Aluno`) nem colocar o método `main` dentro de classes de domínio (separa-se em pacotes `dominio` e `test`).
 
 ```java
 // Alta coesão: cada domínio em sua própria classe
@@ -480,3 +480,88 @@ public class Anime {
 ```
 
 ---
+
+### Aula 64 a 70
+
+- Arrays com Objetos
+
+  - Um array de objetos armazena **referências** para instâncias em memória (não os objetos em si).
+  - Pode ser percorrido normalmente com `for` ou `foreach` para invocar métodos de cada objeto.
+
+```java
+Jogador jogador1 = new Jogador("Pelé");
+Jogador jogador2 = new Jogador("Romário");
+Jogador jogador3 = new Jogador("Cafu");
+
+Jogador[] jogadores = {jogador1, jogador2, jogador3};
+
+for (Jogador jogador : jogadores) {
+    jogador.imprime();
+}
+```
+
+- Associação Unidirecional (`1:1`, `N:1` e `1:N`)
+
+  - **Associação** é o relacionamento entre classes/objetos. Na forma **unidirecional**, apenas um dos lados conhece (possui referência para) o outro.
+  - **`1:1` (Um para Um):** um objeto referencia apenas um outro objeto (ex.: `Seminario` possui um `Local`).
+  - **`N:1` (Muitos para Um):** vários objetos apontam para um único objeto (ex.: vários `Jogador`es pertencem a um `Time`, mas `Time` não referencia `Jogador`).
+  - **`1:N` (Um para Muitos):** um objeto guarda um array de referências de outro (ex.: uma `Escola` possui vários `Professor`es, mas `Professor` não referencia `Escola`).
+  - **Boa prática:** sempre validar `!= null` antes de acessar atributos ou iterar sobre arrays associados para evitar `NullPointerException`.
+
+```java
+// N:1 unidirecional (Jogador -> Time)
+public class Jogador {
+    private String nome;
+    private Time time;
+
+    public void imprime() {
+        System.out.println(this.nome);
+        if (time != null) {
+            System.out.println(time.getNome());
+        }
+    }
+}
+
+// 1:N unidirecional (Escola -> Professor[])
+public class Escola {
+    private String nome;
+    private Professor[] professores;
+
+    public void imprime() {
+        System.out.println(this.nome);
+        if (professores == null) return;
+        for (Professor professor : professores) {
+            System.out.println(professor.getNome());
+        }
+    }
+}
+```
+
+- Associação Bidirecional
+
+  - Os **dois lados** possuem referência um para o outro (ex.: `Jogador` tem `Time` e `Time` tem `Jogador[]`; `Aluno` tem `Seminario` e `Seminario` tem `Aluno[]`).
+  - Exige atenção para manter os dois lados sincronizados e consistentes ao associar os objetos.
+
+```java
+// Time também passa a referenciar seus jogadores
+public class Time {
+    private String nome;
+    private Jogador[] jogadores;
+
+    public void imprime() {
+        System.out.println(this.nome);
+        if (jogadores == null) return;
+        for (Jogador jogador : jogadores) {
+            System.out.println(jogador.getNome());
+        }
+    }
+}
+
+// Na classe de teste (associando os dois lados)
+jogador.setTime(time);
+time.setJogadores(jogadores);
+```
+
+- Leitura de Dados via Console (`Scanner`)
+
+  - A classe `java.util.Scanner` permite capturar entradas do teclado passando `System.in

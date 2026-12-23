@@ -5,7 +5,7 @@
 - [x] 57 a 59: Sobrecarga de Métodos e Construtores
 - [x] 60 a 63: Blocos de Inicialização (Comuns e Estáticos) e Modificador `static`
 - [x] 64 a 70: Associação de Objetos (1:1, 1:N, N:1, Bidirecional) e Leitura via Console
-- [ ] 71 a 75: Herança, `super`, Modificador `protected` e Sequência de Inicialização
+- [x] 71 a 75: Herança, `super`, Modificador `protected` e Sequência de Inicialização
 - [ ] 76 a 79: Sobrescrita de `toString` e Modificador `final` (Variáveis, Métodos e Classes)
 - [ ] 80 a 83: Enumerações (Atributos, Construtores, Métodos Abstratos e Busca)
 - [ ] 84 a 86: Classes e Métodos Abstratos
@@ -655,6 +655,86 @@ public void relatorioPagamento() {
 // 1º: Blocos static de Pessoa -> Blocos static de Funcionario
 // 2º: Blocos de instância de Pessoa -> Construtor de Pessoa
 // 3º: Blocos de instância de Funcionario -> Construtor de Funcionario
+```
+
+---
+
+### Aula 76 a 79
+
+- Sobrescrita do Método `toString` (`Object`)
+
+  - Toda classe em Java herda implicitamente de `java.lang.Object`. Imprimir uma variável de referência no console (`System.out.println(anime)`) chama automaticamente o método `toString()`, que por padrão exibe `pacote.Classe@hash`.
+  - **Sobrescrita (`@Override`):** permite personalizar a representação textual do objeto. A anotação `@Override` garante em tempo de compilação que a assinatura realmente corresponde a um método da superclasse (mesmo nome, mesmos parâmetros, retorno compatível e modificador de acesso igual ou menos restritivo).
+  - **Atalho no IntelliJ:** `Alt + Insert` → `toString()`.
+
+```java
+public class Anime {
+    private String nome;
+
+    public Anime(String nome) {
+        this.nome = nome;
+    }
+
+    @Override
+    public String toString() {
+        return "Anime{" +
+                "nome='" + nome + '\'' +
+                '}';
+    }
+}
+
+// Uso:
+Anime anime = new Anime("Dr. Stone");
+System.out.println(anime); // Chama anime.toString() automaticamente
+```
+
+- Modificador `final` em Variáveis Primitivas (Constantes)
+
+  - Define uma **constante** cujo valor não pode ser alterado após ser inicializado (precisa ser atribuído na declaração, em um bloco de inicialização ou no construtor).
+  - **Convenção de nomenclatura:** letras maiúsculas separadas por underline (`UPPER_SNAKE_CASE`), geralmente acompanhado de `static`.
+
+```java
+public class Carro {
+    private String nome;
+    public static final double VELOCIDADE_LIMITE = 250; // constante da classe
+}
+```
+
+- Modificador `final` em Variáveis de Referência
+
+  - Impede que a variável passe a apontar para **outro objeto** em memória (`carro.COMPRADOR = new Comprador()` gera erro de compilação).
+  - Os **atributos internos** do objeto referenciado continuam podendo ser alterados normalmente.
+
+```java
+public class Carro {
+    private String nome;
+    public final Comprador COMPRADOR = new Comprador();
+}
+
+// Na classe de teste:
+Carro carro = new Carro();
+// carro.COMPRADOR = new Comprador(); // ERRO: referência final não pode ser trocada
+carro.COMPRADOR.setNome("Kuririn");   // PERMITIDO: altera os dados internos do objeto
+```
+
+- Modificador `final` em Classes e Métodos
+
+  - **Classe `final`:** proíbe que a classe seja estendida por herança (ex.: a classe `String` do Java é `final` para garantir seu comportamento imutável). Não pode ser combinada com `abstract`.
+  - **Método `final`:** pode ser herdado normalmente, mas **não pode ser sobrescrito** nas subclasses.
+
+```java
+// Classe que NÃO pode ser estendida (extends)
+public final class Ferrari extends Carro {
+}
+
+// Método que pode ser herdado, mas NÃO pode ser sobrescrito
+public class Carro {
+    private String nome;
+
+    public final void imprime() {
+        System.out.println(this.nome);
+    }
+}
 ```
 
 ---

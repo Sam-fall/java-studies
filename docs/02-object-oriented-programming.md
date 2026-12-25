@@ -8,7 +8,7 @@
 - [x] 71 a 75: Herança, `super`, Modificador `protected` e Sequência de Inicialização
 - [x] 76 a 79: Sobrescrita de `toString` e Modificador `final` (Variáveis, Métodos e Classes)
 - [x] 80 a 83: Enumerações (Atributos, Construtores, Métodos Abstratos e Busca)
-- [ ] 84 a 86: Classes e Métodos Abstratos
+- [x] 84 a 86: Classes e Métodos Abstratos
 - [ ] 87 a 89: Interfaces (Implementando Múltiplas, Atributos e Métodos Estáticos)
 - [ ] 90 a 94: Polimorfismo, Cast, `instanceof` e Programação Orientada a Interface
 
@@ -832,3 +832,85 @@ TipoCliente tc2 = TipoCliente.tipoClientePorNomeRelatorio("Pessoa Física");
 ```
 
 ---
+
+### Aula 84 a 86
+
+- Classes Abstratas (`abstract class`)
+
+  - Transforma a classe em um **molde (*template*)** criado exclusivamente para ser estendido por herança — ela **não pode ser instanciada** diretamente com `new`.
+  - Classes que podem gerar objetos em memória são chamadas de **classes concretas** (ex.: `Gerente` e `Desenvolvedor` estendendo `Funcionario`).
+  - Pode possuir atributos, métodos concretos e construtores (usados pelas subclasses via `super(...)`).
+  - **Regra:** não é permitido combinar `final` e `abstract` na mesma classe (são opostos: `final` proíbe herança, `abstract` existe para ser estendida).
+
+```java
+public abstract class Funcionario {
+    protected String nome;
+    protected double salario;
+
+    public Funcionario(String nome, double salario) {
+        this.nome = nome;
+        this.salario = salario;
+        calculaBonus(); // executa a implementação da subclasse concreta
+    }
+
+    public abstract void calculaBonus();
+}
+
+// Subclasse concreta (pode ser instanciada com new)
+public class Gerente extends Funcionario {
+    public Gerente(String nome, double salario) {
+        super(nome, salario);
+    }
+
+    @Override
+    public void calculaBonus() {
+        this.salario += this.salario * 0.2;
+    }
+}
+```
+
+- Métodos Abstratos
+
+  - Declarados com `abstract` e **sem corpo** (terminam em `;`), funcionando como um **contrato** que obriga toda subclasse concreta a implementar o método.
+  - **Regra:** um método abstrato **só pode existir dentro de uma classe abstrata**; já uma classe abstrata pode conter métodos abstratos, métodos concretos ou ambos.
+
+```java
+public class Desenvolvedor extends Funcionario {
+    public Desenvolvedor(String nome, double salario) {
+        super(nome, salario);
+    }
+
+    // Obrigatório implementar o método abstrato herdado
+    @Override
+    public void calculaBonus() {
+        this.salario += this.salario * 0.05;
+    }
+}
+```
+
+- Regras de Herança entre Classes Abstratas
+
+  - Quando uma **classe abstrata estende outra classe abstrata** (ex.: `Funcionario extends Pessoa`), ela **não é obrigada** a implementar os métodos abstratos da superclasse; a obrigação recai sobre as primeiras subclasses concretas.
+  - Caso a classe abstrata intermediária forneça uma implementação para o método abstrato herdado, suas subclasses concretas herdam essa implementação pronta e deixam de ser obrigadas a sobrescrevê-lo (podendo fazê-lo apenas se quiserem).
+
+```java
+public abstract class Pessoa {
+    public abstract void imprime();
+}
+
+public abstract class Funcionario extends Pessoa {
+    protected String nome;
+    protected double salario;
+
+    // Implementar imprime() aqui desobriga Gerente e Desenvolvedor de sobrescrevê-lo
+    @Override
+    public void imprime() {
+        System.out.println("Imprimindo...");
+    }
+
+    public abstract void calculaBonus();
+}
+```
+
+---
+

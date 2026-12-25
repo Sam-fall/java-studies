@@ -6,8 +6,8 @@
 - [x] 60 a 63: Blocos de Inicialização (Comuns e Estáticos) e Modificador `static`
 - [x] 64 a 70: Associação de Objetos (1:1, 1:N, N:1, Bidirecional) e Leitura via Console
 - [x] 71 a 75: Herança, `super`, Modificador `protected` e Sequência de Inicialização
-- [ ] 76 a 79: Sobrescrita de `toString` e Modificador `final` (Variáveis, Métodos e Classes)
-- [ ] 80 a 83: Enumerações (Atributos, Construtores, Métodos Abstratos e Busca)
+- [x] 76 a 79: Sobrescrita de `toString` e Modificador `final` (Variáveis, Métodos e Classes)
+- [x] 80 a 83: Enumerações (Atributos, Construtores, Métodos Abstratos e Busca)
 - [ ] 84 a 86: Classes e Métodos Abstratos
 - [ ] 87 a 89: Interfaces (Implementando Múltiplas, Atributos e Métodos Estáticos)
 - [ ] 90 a 94: Polimorfismo, Cast, `instanceof` e Programação Orientada a Interface
@@ -735,6 +735,100 @@ public class Carro {
         System.out.println(this.nome);
     }
 }
+```
+
+---
+
+### Aula 80 a 83
+
+- Enumerações (`enum`) — Introdução
+
+  - Tipo especial de classe usado para representar um conjunto fixo e limitado de valores constantes (ex.: `PESSOA_FISICA`, `PESSOA_JURIDICA`).
+  - Todos os elementos declarados são implicitamente constantes (`public static final`) do próprio tipo da enumeração, garantindo **segurança de tipagem** (*type safety*) ao impedir valores inválidos.
+  - Por padrão, o `toString()` imprime o nome exato da constante. Também é possível declarar um `enum` dentro de outra classe, embora seja mais organizado mantê-lo em um arquivo separado.
+
+```java
+public enum TipoCliente {
+    PESSOA_FISICA,
+    PESSOA_JURIDICA
+}
+
+// Uso no atributo da classe Cliente:
+Cliente cliente = new Cliente("Tsubasa", TipoCliente.PESSOA_FISICA);
+```
+
+- Atributos e Construtores
+
+  - Enumerações podem possuir atributos (ex.: código numérico ou nome para relatório) e construtores para inicializá-los.
+  - O construtor de um `enum` é sempre **`private`** (não pode ser chamado com `new` fora da própria enumeração).
+  - Ao declarar atributos ou métodos, é obrigatório colocar ponto e vírgula (`;`) após a última constante.
+
+```java
+public enum TipoCliente {
+    PESSOA_FISICA(1, "Pessoa Física"),
+    PESSOA_JURIDICA(2, "Pessoa Jurídica");
+
+    public final int VALOR;
+    private String nomeRelatorio;
+
+    TipoCliente(int valor, String nomeRelatorio) {
+        this.VALOR = valor;
+        this.nomeRelatorio = nomeRelatorio;
+    }
+
+    public String getNomeRelatorio() {
+        return nomeRelatorio;
+    }
+}
+```
+
+- Sobrescrita de Métodos e Métodos Abstratos
+
+  - Cada constante pode sobrescrever métodos individualmente para definir comportamentos específicos (eliminando cadeias de `if-else`).
+  - Declarar o método como `abstract` dentro do `enum` torna obrigatório que todas as constantes forneçam sua própria implementação (o método abstrato não possui corpo).
+
+```java
+public enum TipoPagamento {
+    DEBITO {
+        @Override
+        public double calcularDesconto(double valor) {
+            return valor * 0.1;
+        }
+    },
+    CREDITO {
+        @Override
+        public double calcularDesconto(double valor) {
+            return valor * 0.05;
+        }
+    };
+
+    public abstract double calcularDesconto(double valor);
+}
+
+// Uso:
+System.out.println(TipoPagamento.DEBITO.calcularDesconto(100));  // 10.0
+System.out.println(TipoPagamento.CREDITO.calcularDesconto(100)); // 5.0
+```
+
+- Busca por Nome (`valueOf`) e por Atributos (`values()`)
+
+  - **`valueOf(String)`:** método nativo que retorna a enumeração correspondente ao **nome exato** da constante (lança `IllegalArgumentException` se não existir).
+  - **Busca por atributo:** utiliza-se o método nativo `values()` (que retorna um array com todas as constantes do `enum`) dentro de um método `static` para localizar a constante pelo valor de um atributo customizado.
+
+```java
+// Dentro do enum TipoCliente:
+public static TipoCliente tipoClientePorNomeRelatorio(String nomeRelatorio) {
+    for (TipoCliente tipoCliente : values()) {
+        if (tipoCliente.getNomeRelatorio().equals(nomeRelatorio)) {
+            return tipoCliente;
+        }
+    }
+    return null;
+}
+
+// Uso:
+TipoCliente tc1 = TipoCliente.valueOf("PESSOA_FISICA");
+TipoCliente tc2 = TipoCliente.tipoClientePorNomeRelatorio("Pessoa Física");
 ```
 
 ---

@@ -9,7 +9,7 @@
 - [x] 76 a 79: Sobrescrita de `toString` e Modificador `final` (Variáveis, Métodos e Classes)
 - [x] 80 a 83: Enumerações (Atributos, Construtores, Métodos Abstratos e Busca)
 - [x] 84 a 86: Classes e Métodos Abstratos
-- [ ] 87 a 89: Interfaces (Implementando Múltiplas, Atributos e Métodos Estáticos)
+- [x] 87 a 89: Interfaces (Implementando Múltiplas, Atributos e Métodos Estáticos)
 - [ ] 90 a 94: Polimorfismo, Cast, `instanceof` e Programação Orientada a Interface
 
 ---
@@ -914,3 +914,100 @@ public abstract class Funcionario extends Pessoa {
 
 ---
 
+### Aula 87 a 89
+
+- Interfaces (`interface` e `implements`)
+
+  - Funciona como um **contrato** que define o que uma classe deve fazer. Assim como classes abstratas, **não pode ser instanciada** diretamente com `new` (mas pode ser usada como tipo da variável de referência) e **não pode ser `final`**.
+  - Por padrão, todos os métodos sem implementação em uma interface são implicitamente **`public abstract`** (não é obrigatório escrever os modificadores).
+  - Classes utilizam `implements` (em vez de `extends`) para cumprir o contrato da interface.
+
+```java
+public interface DataLoader {
+    void load(); // implicitamente public abstract
+}
+
+public class DatabaseLoader implements DataLoader {
+    @Override
+    public void load() {
+        System.out.println("Carregando dados do banco de dados");
+    }
+}
+```
+
+- Implementando Múltiplas Interfaces e Métodos `default` (Java 8+)
+
+  - **Múltiplas interfaces:** diferente da herança de classes (que permite estender apenas uma superclasse), uma mesma classe pode implementar **várias interfaces** separadas por vírgula.
+  - **Métodos `default`:** introduzidos no Java 8 para permitir evoluir interfaces sem quebrar código antigo (retrocompatibilidade). Possuem implementação na própria interface (continuam implicitamente `public`) e **não obrigam** as classes implementadoras a sobrescrevê-los.
+
+```java
+public interface DataRemover {
+    void remove();
+}
+
+public interface DataLoader {
+    void load();
+
+    // Método concreto (Java 8+): implementação opcional nas classes
+    default void checkPermission() {
+        System.out.println("Fazendo checagem de permissões");
+    }
+}
+
+public class DatabaseLoader implements DataLoader, DataRemover {
+    @Override
+    public void load() {
+        System.out.println("Carregando dados do banco de dados");
+    }
+
+    @Override
+    public void remove() {
+        System.out.println("Removendo dados do banco de dados");
+    }
+
+    @Override
+    public void checkPermission() {
+        System.out.println("Checando permissões no banco de dados");
+    }
+}
+```
+
+- Modificadores de Acesso na Sobrescrita
+
+  - Ordem do mais restritivo para o mais liberal: `private` → `default` (pacote) → `protected` → `public`.
+  - Ao sobrescrever um método, **nunca** é permitido usar um modificador mais restritivo. Como todos os métodos de uma interface são `public`, eles devem obrigatoriamente ser implementados como **`public`** nas classes.
+
+- Atributos e Métodos Estáticos em Interfaces
+
+  - **Atributos:** todos os atributos declarados em uma interface são implicitamente constantes (**`public static final`**).
+  - **Métodos `static`:** pertencem à interface e **nunca são sobrescritos** pelas classes que a implementam. Mesmo que uma classe declare um método estático com a mesma assinatura, os dois são independentes e chamados pelos seus respectivos nomes.
+
+```java
+public interface DataLoader {
+    int MAX_DATA_SIZE = 10; // implicitamente public static final
+
+    void load();
+
+    static void retrieveMaxDataSize() {
+        System.out.println("Dentro do retrieveMaxDataSize na interface");
+    }
+}
+
+public class DatabaseLoader implements DataLoader {
+    @Override
+    public void load() {
+        System.out.println("Carregando dados do banco de dados");
+    }
+
+    // Não sobrescreve o método da interface (é um método estático independente)
+    public static void retrieveMaxDataSize() {
+        System.out.println("Dentro do retrieveMaxDataSize na classe DatabaseLoader");
+    }
+}
+
+// Uso:
+DataLoader.retrieveMaxDataSize();
+DatabaseLoader.retrieveMaxDataSize();
+```
+
+---

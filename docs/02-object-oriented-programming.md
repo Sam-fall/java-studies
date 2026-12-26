@@ -10,7 +10,7 @@
 - [x] 80 a 83: Enumerações (Atributos, Construtores, Métodos Abstratos e Busca)
 - [x] 84 a 86: Classes e Métodos Abstratos
 - [x] 87 a 89: Interfaces (Implementando Múltiplas, Atributos e Métodos Estáticos)
-- [ ] 90 a 94: Polimorfismo, Cast, `instanceof` e Programação Orientada a Interface
+- [x] 90 a 94: Polimorfismo, Cast, `instanceof` e Programação Orientada a Interface
 
 ---
 
@@ -1008,6 +1008,139 @@ public class DatabaseLoader implements DataLoader {
 // Uso:
 DataLoader.retrieveMaxDataSize();
 DatabaseLoader.retrieveMaxDataSize();
+```
+
+---
+
+### Aula 90 a 94
+
+- Polimorfismo — Conceito e Funcionamento
+
+  - **Polimorfismo** ("múltiplas formas") permite que uma **variável de referência de um tipo mais genérico** (superclasse ou interface) aponte para um **objeto de um tipo mais específico** (subclasse ou classe implementadora).
+  - **Regra de compilação vs. execução:** quem define **quais métodos e atributos podem ser chamados** é o tipo da **variável de referência** (como um controle remoto mais simples); quem **executa** o comportamento sobrescrito em tempo de execução é o **objeto real** em memória.
+  - Por isso, uma referência do tipo `Produto` apontando para `new Tomate(...)` consegue executar o `calcularImposto()` de `Tomate`, mas **não enxerga** métodos exclusivos de `Tomate` (como `getDataValidade()`).
+
+```java
+public interface Taxavel {
+    double calcularImposto();
+}
+
+public abstract class Produto implements Taxavel {
+    protected String nome;
+    protected double valor;
+
+    public Produto(String nome, double valor) {
+        this.nome = nome;
+        this.valor = valor;
+    }
+
+    public String getNome() { return nome; }
+    public double getValor() { return valor; }
+}
+
+public class Computador extends Produto {
+    public static final double IMPOSTO_POR_CENTO = 0.21;
+
+    public Computador(String nome, double valor) {
+        super(nome, valor);
+    }
+
+    @Override
+    public double calcularImposto() {
+        return this.valor * IMPOSTO_POR_CENTO;
+    }
+}
+
+public class Tomate extends Produto {
+    public static final double IMPOSTO_POR_CENTO = 0.06;
+    private String dataValidade;
+
+    public Tomate(String nome, double valor) {
+        super(nome, valor);
+    }
+
+    @Override
+    public double calcularImposto() {
+        return this.valor * IMPOSTO_POR_CENTO;
+    }
+
+    public String getDataValidade() { return dataValidade; }
+    public void setDataValidade(String dataValidade) { this.dataValidade = dataValidade; }
+}
+
+// Referência genérica (Produto) apontando para objetos específicos
+Produto produto1 = new Computador("Ryzen 9", 3000);
+Produto produto2 = new Tomate("Tomate Americano", 20);
+```
+
+- Parâmetros Polimórficos
+
+  - Receber o tipo mais genérico (`Produto`) como parâmetro de um método evita duplicar métodos para cada subclasse (`calcularImpostoComputador`, `calcularImpostoTomate`) e facilita a manutenção ao adicionar novos produtos (ex.: `Televisao`).
+
+```java
+public class CalculadoraImposto {
+    // Aceita qualquer subclasse de Produto (Computador, Tomate, Televisao...)
+    public static void calcularImposto(Produto produto) {
+        System.out.println("Relatório de imposto");
+        double imposto = produto.calcularImposto();
+        System.out.println("Produto: " + produto.getNome());
+        System.out.println("Preço: " + produto.getValor());
+        System.out.println("Imposto a ser pago: " + imposto);
+    }
+}
+```
+
+- Cast de Objetos e Operador `instanceof`
+
+  - **Widening Cast (Upcasting):** conversão implícita de subclasse para superclasse (`Produto p = new Tomate(...);`). Sempre seguro.
+  - **Narrowing Cast (Downcasting):** conversão explícita de superclasse para subclasse (`Tomate t = (Tomate) produto;`) para acessar membros exclusivos da subclasse. Se o objeto real em memória não for do tipo informado, lança **`ClassCastException`** em tempo de execução.
+  - **`instanceof`:** verifica em tempo de execução se o objeto apontado pela referência é uma instância de determinada classe antes de realizar o cast com segurança.
+
+```java
+public static void calcularImposto(Produto produto) {
+    double imposto = produto.calcularImposto();
+    System.out.println("Produto: " + produto.getNome() + " | Imposto: " + imposto);
+
+    // Verifica o tipo real em memória antes do downcasting
+    if (produto instanceof Tomate) {
+        Tomate tomate = (Tomate) produto;
+        System.out.println("Data de validade: " + tomate.getDataValidade());
+    }
+
+    // Java 16+ (Pattern Matching for instanceof): verifica e já faz o cast na mesma linha
+    // if (produto instanceof Tomate tomate) {
+    //     System.out.println(tomate.getDataValidade());
+    // }
+}
+```
+
+- Programação Orientada a Interface
+
+  - Declarar a variável de referência pelo tipo da **interface** em vez da classe concreta reduz o acoplamento: para trocar o comportamento (ex.: salvar em banco de dados, arquivo ou memória), basta alterar apenas a classe instanciada após o `new`, sem modificar o restante do código.
+  - É o mesmo princípio usado no próprio Java, como em coleções (`List<String> list = new ArrayList<>();` podendo trocar facilmente para `new LinkedList<>();`).
+
+```java
+public interface Repositorio {
+    void salvar();
+}
+
+public class RepositorioBancoDeDados implements Repositorio {
+    @Override
+    public void salvar() {
+        System.out.println("Salvando em um banco de dados");
+    }
+}
+
+public class RepositorioMemoria implements Repositorio {
+    @Override
+    public void salvar() {
+        System.out.println("Salvando em memória");
+    }
+}
+
+// Uso orientado a interface: só muda a implementação no "new"
+Repositorio repositorio = new RepositorioBancoDeDados();
+repositorio.salvar();
 ```
 
 ---

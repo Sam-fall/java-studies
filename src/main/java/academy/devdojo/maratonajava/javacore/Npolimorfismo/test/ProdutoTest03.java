@@ -8,7 +8,7 @@ import academy.devdojo.maratonajava.javacore.Npolimorfismo.servico.CalculadoraIm
 public class ProdutoTest03 {
     static void main() {
         Produto produto = new Computador("Ryzen 9", 4500.0);
-        Tomate tomate = new Tomate(" Tomate Ingles", 50.40);
+        Tomate tomate = new Tomate("Tomate Inglês", 50.40);
         tomate.setDataValidade("11/01/2027");
 
         CalculadoraImposto.calcularImposto(produto);
